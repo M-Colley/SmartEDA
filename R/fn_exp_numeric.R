@@ -128,7 +128,7 @@ ExpNumStat <- function(data, by = "A", gp = NULL, Qnt = NULL, Nlim = 10, MesofSh
 
     if (by == "A"){
       if (!is.null(weight)) wt = xx$sm_9xy_1wt8
-      ccc <- sapply(xx[, num_var], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
+      ccc <- sapply(xx[, num_var, drop = FALSE], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
       cname <- rownames(ccc)
       tb_op <- data.frame(t(ccc))
       names(tb_op) <- cname
@@ -141,7 +141,7 @@ ExpNumStat <- function(data, by = "A", gp = NULL, Qnt = NULL, Nlim = 10, MesofSh
     if (by == "corr"){
       if (!is.null(weight)) wt = xx$sm_9xy_1wt8
         message(paste0("Note: Target variable is continuous", "\n", "Summary statistics excluded group by statement", "\n", "Results generated with correlation value against target variable"))
-        ccc <- sapply(xx[, num_var], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
+        ccc <- sapply(xx[, num_var, drop = FALSE], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
         cor <- round(cor(xx[, num_var])[, gp], r)
         ccc <- rbind(ccc, cor)
         cname <- rownames(ccc)
@@ -158,7 +158,7 @@ ExpNumStat <- function(data, by = "A", gp = NULL, Qnt = NULL, Nlim = 10, MesofSh
         for (j in grp){
           xx_1 <- subset(xx, xx[, gp] == j)
           if (!is.null(weight)) wt = xx_1$sm_9xy_1wt8
-          ccc <- sapply(xx_1[, num_var], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
+          ccc <- sapply(xx_1[, num_var, drop = FALSE], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
           tcc <- data.frame(t(ccc))
           varn_gp <- cbind(Vname = rownames(tcc), Group = paste0(gp, ":", j))
           rownames(tcc) <- NULL
@@ -181,7 +181,7 @@ ExpNumStat <- function(data, by = "A", gp = NULL, Qnt = NULL, Nlim = 10, MesofSh
               xx_1 <- subset(xx, xx[, gp] == j)
               if (!is.null(weight)) wt = xx_1$sm_9xy_1wt8
               }
-            ccc <- sapply(xx_1[, num_var], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
+            ccc <- sapply(xx_1[, num_var, drop = FALSE], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
             tcc <- data.frame(t(ccc))
             varn_gp <- cbind(Vname = rownames(tcc), Group = paste0(gp, ":", j))
             rownames(tcc) <- NULL
@@ -227,13 +227,13 @@ ExpSkew <- function(x, type){
     xx <- as.data.frame(x)
     num_var <- names(xx)[sapply(xx, is.numeric)]
     if (is.null(num_var)) stop("There is no numeric object found in data frame")
-    num_var <- num_var[sapply(xx[, num_var], function(x){
+    num_var <- num_var[sapply(xx[, num_var, drop = FALSE], function(x){
       length(unique(na.omit(x))) > 3
       })]
-    op_ut <- data.frame(sapply(xx[, num_var], function(x) skew_fun(x)))
+    op_ut <- data.frame(sapply(xx[, num_var, drop = FALSE], function(x) skew_fun(x)))
     switch (type,
-            moment = op_ut[1, ],
-            sample = op_ut[2, ])
+            moment = op_ut[1, , drop = FALSE],
+            sample = op_ut[2, , drop = FALSE])
   }
 }
 
@@ -263,12 +263,12 @@ ExpKurtosis <- function(x, type) {
     xx <- as.data.frame(x)
     num_var <- names(xx)[sapply(xx, is.numeric)]
     if (length(num_var) < 1) stop("There is no numeric object found in data frame")
-    num_var <- num_var[sapply(xx[, num_var], function(x){
+    num_var <- num_var[sapply(xx[, num_var, drop = FALSE], function(x){
       length(unique(na.omit(x))) > 3
       })]
-    op_ut <- data.frame(sapply(xx[, num_var], function(x) Kurt_fun(x)))
+    op_ut <- data.frame(sapply(xx[, num_var, drop = FALSE], function(x) Kurt_fun(x)))
     switch (type,
-            excess = op_ut[2, ],
-            moment = op_ut[1, ])
+            excess = op_ut[2, , drop = FALSE],
+            moment = op_ut[1, , drop = FALSE])
   }
 }

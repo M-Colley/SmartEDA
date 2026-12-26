@@ -1,5 +1,6 @@
 # SmartEDA 0.3.10
 ## Bug Fixes
+* `ExpNumStat()`, `ExpSkew()` and `ExpKurtosis()` summarise a data frame with a single numeric variable as that variable. Before, `ExpNumStat()` returned one row per observation, and `ExpSkew()` and `ExpKurtosis()` returned no value.
 * Removed the InformationValue package from Rd cross-references, which is used in ExpWoeTable, as it is no longer available on CRAN
 * [#9](https://github.com/daya6489/SmartEDA/issues/9): Corrected spelling mistake "pacakge" to "package"
 * [#11](https://github.com/daya6489/SmartEDA/issues/11): Fixed issues in ExpCatViz while plotting Factor levels. Now we can set factor levels for any categorical columns and plot the graph
