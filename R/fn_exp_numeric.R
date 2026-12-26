@@ -142,7 +142,7 @@ ExpNumStat <- function(data, by = "A", gp = NULL, Qnt = NULL, Nlim = 10, MesofSh
       if (!is.null(weight)) wt = xx$sm_9xy_1wt8
         message(paste0("Note: Target variable is continuous", "\n", "Summary statistics excluded group by statement", "\n", "Results generated with correlation value against target variable"))
         ccc <- sapply(xx[, num_var], function(x) ds_fun(x, r = r, MesofShape, Qnt, Outlier, weight = wt), USE.NAMES = TRUE)
-        cor <- round(cor(xx[, num_var])[, gp], r)
+        cor <- round(as.vector(cor(xx[num_var], xx[[gp]])), r)
         ccc <- rbind(ccc, cor)
         cname <- rownames(ccc)
         tb_op <- data.frame(t(ccc))
